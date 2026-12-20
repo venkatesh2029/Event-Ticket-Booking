@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+Backend/node_modules/
+Frontend/node_modules/
+
+# Environment variables & secrets
+.env
+.env.*
+Backend/.env
+Frontend/.env
+
+# Test databases & coverage
+Backend/test_booking.db
+Backend/coverage/
+coverage/
+
+# Production build outputs
+Frontend/dist/
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Submission bundle
+*.bundle
