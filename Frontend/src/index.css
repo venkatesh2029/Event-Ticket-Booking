@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, Cambria, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-ink: #1C1917;
+  --color-muted: #57534E;
+  --color-subtle: #78716C;
+  --color-line: #E5E0D7;
+  --color-line-strong: #D6CFC2;
+  --color-stamp: #C8331D;
+  --color-stamp-dark: #A52815;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Printed ticket perforation notches */
+@media (min-width: 768px) {
+  .stub-seam {
+    position: relative;
+  }
+  .stub-seam::before,
+  .stub-seam::after {
+    content: "";
+    position: absolute;
+    left: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background-color: #FAF8F5;
+    border: 1px solid #E5E0D7;
+    z-index: 2;
+  }
+  .stub-seam::before {
+    top: -9px;
+    border-top-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(45deg);
+  }
+  .stub-seam::after {
+    bottom: -9px;
+    border-bottom-color: transparent;
+    border-right-color: transparent;
+    transform: rotate(45deg);
+  }
+}
+
+/* Subtle loading skeleton */
+@keyframes pulse-warm {
+  0%, 100% {
+    background-color: #EFEAE2;
+  }
+  50% {
+    background-color: #F6F3EE;
+  }
+}
+
+.skeleton {
+  animation: pulse-warm 1.5s ease-in-out infinite;
+}
+
+@keyframes modal-settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-settle 0.18s ease-out both;
+}
