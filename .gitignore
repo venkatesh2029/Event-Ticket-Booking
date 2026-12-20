@@ -9,7 +9,8 @@ Frontend/node_modules/
 Backend/.env
 Frontend/.env
 
-# Test databases & coverage
+# Test & local runtime databases & coverage
+Backend/booking.db
 Backend/test_booking.db
 Backend/coverage/
 coverage/
