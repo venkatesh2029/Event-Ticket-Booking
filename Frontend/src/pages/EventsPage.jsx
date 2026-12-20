@@ -132,7 +132,7 @@ export default function EventsPage() {
   }, [events, sortBy]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
+    <div className="page-enter mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
       {/* Clean editorial page masthead */}
       <div className="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -186,10 +186,11 @@ export default function EventsPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {sortedEvents.map((event) => (
+          {sortedEvents.map((event, idx) => (
             <EventCard
               key={event.id}
               event={event}
+              index={idx}
               nowMs={nowMs}
               onSelectBook={setSelectedEvent}
             />

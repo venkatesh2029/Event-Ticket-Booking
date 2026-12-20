@@ -163,78 +163,89 @@ export default function SearchFilterBar({
           </div>
         </div>
 
-        {showAdvanced && (
-          <div className="mt-3 grid grid-cols-1 gap-3 border-t border-[#E5E0D7] pt-3 sm:grid-cols-2 lg:grid-cols-5">
-            <div>
-              <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                Venue / City
-              </label>
-              <input
-                name="venue"
-                value={filters.venue}
-                onChange={(e) => updateField('venue', e.target.value)}
-                placeholder="Hyderabad"
-                className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#1C1917] focus:bg-white focus:outline-none"
-              />
-            </div>
+        <div
+          className="filter-collapse"
+          data-open={showAdvanced ? 'true' : 'false'}
+          aria-hidden={!showAdvanced}
+        >
+          <div className="filter-collapse-inner">
+            <div className="mt-3 grid grid-cols-1 gap-3 border-t border-[#E5E0D7] pt-3 sm:grid-cols-2 lg:grid-cols-5">
+              <div>
+                <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
+                  Venue / City
+                </label>
+                <input
+                  name="venue"
+                  tabIndex={showAdvanced ? 0 : -1}
+                  value={filters.venue}
+                  onChange={(e) => updateField('venue', e.target.value)}
+                  placeholder="Hyderabad"
+                  className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] transition focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                />
+              </div>
 
-            <div>
-              <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                From date
-              </label>
-              <input
-                name="startDate"
-                type="date"
-                value={filters.startDate}
-                onChange={(e) => updateField('startDate', e.target.value)}
-                className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
-              />
-            </div>
+              <div>
+                <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
+                  From date
+                </label>
+                <input
+                  name="startDate"
+                  type="date"
+                  tabIndex={showAdvanced ? 0 : -1}
+                  value={filters.startDate}
+                  onChange={(e) => updateField('startDate', e.target.value)}
+                  className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] transition focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                />
+              </div>
 
-            <div>
-              <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                To date
-              </label>
-              <input
-                name="endDate"
-                type="date"
-                value={filters.endDate}
-                onChange={(e) => updateField('endDate', e.target.value)}
-                className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
-              />
-            </div>
+              <div>
+                <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
+                  To date
+                </label>
+                <input
+                  name="endDate"
+                  type="date"
+                  tabIndex={showAdvanced ? 0 : -1}
+                  value={filters.endDate}
+                  onChange={(e) => updateField('endDate', e.target.value)}
+                  className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] transition focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                />
+              </div>
 
-            <div>
-              <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                Min price (₹)
-              </label>
-              <input
-                name="minPrice"
-                type="number"
-                min="0"
-                value={filters.minPrice}
-                onChange={(e) => updateField('minPrice', e.target.value)}
-                placeholder="0"
-                className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#1C1917] focus:bg-white focus:outline-none"
-              />
-            </div>
+              <div>
+                <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
+                  Min price (₹)
+                </label>
+                <input
+                  name="minPrice"
+                  type="number"
+                  min="0"
+                  tabIndex={showAdvanced ? 0 : -1}
+                  value={filters.minPrice}
+                  onChange={(e) => updateField('minPrice', e.target.value)}
+                  placeholder="0"
+                  className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] transition focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                />
+              </div>
 
-            <div>
-              <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                Max price (₹)
-              </label>
-              <input
-                name="maxPrice"
-                type="number"
-                min="0"
-                value={filters.maxPrice}
-                onChange={(e) => updateField('maxPrice', e.target.value)}
-                placeholder="5000"
-                className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#1C1917] focus:bg-white focus:outline-none"
-              />
+              <div>
+                <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
+                  Max price (₹)
+                </label>
+                <input
+                  name="maxPrice"
+                  type="number"
+                  min="0"
+                  tabIndex={showAdvanced ? 0 : -1}
+                  value={filters.maxPrice}
+                  onChange={(e) => updateField('maxPrice', e.target.value)}
+                  placeholder="5000"
+                  className="w-full rounded-md border border-[#E5E0D7] bg-[#FAF8F5] px-2.5 py-1.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] transition focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                />
+              </div>
             </div>
           </div>
-        )}
+        </div>
       </form>
     </div>
   );

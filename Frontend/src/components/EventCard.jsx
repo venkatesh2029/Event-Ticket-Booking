@@ -7,7 +7,7 @@ import {
 } from '../utils/formatters';
 import { MapPinIcon } from './Icons';
 
-export default function EventCard({ event, nowMs, onSelectBook }) {
+export default function EventCard({ event, nowMs, onSelectBook, index = 0 }) {
   const meta = getCategoryMeta(event.category);
   const dateParts = formatShortDateParts(event.event_date);
 
@@ -15,9 +15,13 @@ export default function EventCard({ event, nowMs, onSelectBook }) {
   const isSoldOut = event.seats_available <= 0;
   const isLowSeats = !isPast && !isSoldOut && event.seats_available <= 15;
   const isDisabled = isPast || isSoldOut;
+  const staggerDelay = Math.min(index, 8) * 55;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E0D7] bg-white transition hover:border-[#C8C0B2] hover:shadow-md">
+    <article
+      style={{ animationDelay: `${staggerDelay}ms` }}
+      className="card-reveal group flex flex-col overflow-hidden rounded-xl border border-[#E5E0D7] bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#C8C0B2] hover:shadow-[0_12px_28px_-12px_rgba(28,25,23,0.16)]"
+    >
       {/* Matte letterpress poster block */}
       <div className="relative h-36 overflow-hidden border-b border-[#E5E0D7]">
         <PosterArt category={event.category} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -70,7 +74,7 @@ export default function EventCard({ event, nowMs, onSelectBook }) {
           <div className="border-t border-dashed border-[#D6CFC2] pt-3.5">
             <div className="mb-3 flex items-center justify-between text-xs">
               <span
-                className={`font-medium ${
+                className={`inline-flex items-center gap-1.5 font-medium ${
                   isPast
                     ? 'text-[#78716C]'
                     : isSoldOut
@@ -80,6 +84,15 @@ export default function EventCard({ event, nowMs, onSelectBook }) {
                         : 'text-[#166534]'
                 }`}
               >
+                {!isPast && !isSoldOut && (
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isLowSeats
+                        ? 'animate-live-dot bg-[#D97706]'
+                        : 'bg-[#166534]'
+                    }`}
+                  />
+                )}
                 {isPast
                   ? 'Event has started'
                   : isSoldOut
@@ -104,10 +117,10 @@ export default function EventCard({ event, nowMs, onSelectBook }) {
                 type="button"
                 disabled={isDisabled}
                 onClick={() => onSelectBook(event)}
-                className={`rounded-md px-5 py-2 text-xs font-semibold tracking-wide transition ${
+                className={`rounded-md px-5 py-2 text-xs font-semibold tracking-wide transition-all duration-200 ${
                   isDisabled
                     ? 'cursor-not-allowed border border-[#E5E0D7] bg-[#F5F2EC] text-[#A8A29E]'
-                    : 'bg-[#1C1917] text-white hover:bg-[#C8331D]'
+                    : 'bg-[#1C1917] text-white hover:bg-[#C8331D] active:scale-95'
                 }`}
               >
                 {isPast ? 'Closed' : isSoldOut ? 'Sold out' : 'Book tickets'}

@@ -64,9 +64,9 @@ export default function BookingModal({ event, isOpen, onClose, onConfirm }) {
       maxWidth="max-w-md"
     >
       {confirmedBooking ? (
-        <div className="space-y-5">
+        <div className="animate-stamp-in space-y-5">
           <div className="flex items-start gap-3 rounded-md border border-[#CBE0D4] bg-[#EFF6F2] p-4 text-[#166534]">
-            <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0" />
+            <CheckCircleIcon className="check-draw mt-0.5 h-5 w-5 shrink-0" />
             <div>
               <p className="text-sm font-semibold">Reservation complete</p>
               <p className="mt-0.5 text-xs text-[#166534]/85">
@@ -155,12 +155,15 @@ export default function BookingModal({ event, isOpen, onClose, onConfirm }) {
                 disabled={safeCount <= 1 || submitting}
                 onClick={() => setTickets(Math.max(1, safeCount - 1))}
                 aria-label="Decrease tickets"
-                className="flex h-9 w-9 items-center justify-center rounded border border-[#D6CFC2] bg-white text-[#1C1917] transition hover:border-[#1C1917] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded border border-[#D6CFC2] bg-white text-[#1C1917] transition hover:border-[#1C1917] active:scale-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <MinusIcon className="h-4 w-4" />
               </button>
 
-              <span className="font-mono text-xl font-semibold tabular-nums text-[#1C1917]">
+              <span
+                key={safeCount}
+                className="animate-qty-pop font-mono text-xl font-semibold tabular-nums text-[#1C1917]"
+              >
                 {safeCount}
               </span>
 
@@ -169,7 +172,7 @@ export default function BookingModal({ event, isOpen, onClose, onConfirm }) {
                 disabled={safeCount >= maxSeats || submitting}
                 onClick={() => setTickets(Math.min(maxSeats, safeCount + 1))}
                 aria-label="Increase tickets"
-                className="flex h-9 w-9 items-center justify-center rounded border border-[#D6CFC2] bg-white text-[#1C1917] transition hover:border-[#1C1917] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded border border-[#D6CFC2] bg-white text-[#1C1917] transition hover:border-[#1C1917] active:scale-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <PlusIcon className="h-4 w-4" />
               </button>
@@ -182,7 +185,7 @@ export default function BookingModal({ event, isOpen, onClose, onConfirm }) {
                   type="button"
                   disabled={preset > maxSeats || submitting}
                   onClick={() => setTickets(preset)}
-                  className={`rounded border py-1.5 font-mono text-xs transition ${
+                  className={`rounded border py-1.5 font-mono text-xs transition active:scale-95 ${
                     safeCount === preset
                       ? 'border-[#1C1917] bg-[#1C1917] text-white'
                       : 'border-[#D6CFC2] bg-white text-[#57534E] hover:border-[#1C1917] disabled:cursor-not-allowed disabled:opacity-40'
@@ -203,7 +206,10 @@ export default function BookingModal({ event, isOpen, onClose, onConfirm }) {
             </div>
             <div className="mt-2 flex items-baseline justify-between border-t border-dashed border-[#D6CFC2] pt-2">
               <span className="font-semibold text-[#1C1917]">Total</span>
-              <span className="font-display text-2xl font-semibold text-[#1C1917]">
+              <span
+                key={totalPrice}
+                className="animate-qty-pop font-display text-2xl font-semibold text-[#1C1917]"
+              >
                 {formatCurrency(totalPrice)}
               </span>
             </div>
@@ -213,7 +219,7 @@ export default function BookingModal({ event, isOpen, onClose, onConfirm }) {
             type="button"
             disabled={submitting || maxSeats < 1}
             onClick={handleConfirmBooking}
-            className="w-full rounded-md bg-[#C8331D] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#A52815] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-md bg-[#C8331D] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#A52815] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting
               ? 'Booking...'

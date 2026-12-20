@@ -211,7 +211,7 @@ export default function AdminDashboard() {
   }, [events, searchQuery, statusFilter, nowMs]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
+    <div className="page-enter mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
       <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-widest text-[#C8331D]">

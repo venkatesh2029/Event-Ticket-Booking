@@ -67,7 +67,130 @@
   }
 }
 
-/* Subtle loading skeleton */
+/* ---- Motion Keyframes ---- */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-slide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes qty-pop {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.5;
+  }
+  65% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawer-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes live-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
 @keyframes pulse-warm {
   0%, 100% {
     background-color: #EFEAE2;
@@ -77,21 +200,94 @@
   }
 }
 
+/* ---- Utility Classes ---- */
+.page-enter {
+  animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-reveal {
+  animation: card-reveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdrop-in 0.18s ease-out both;
+}
+
+.animate-modal-in {
+  animation: modal-settle 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-in {
+  animation: toast-slide 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.toast-progress-bar {
+  transform-origin: left center;
+  animation: toast-progress 4.2s linear forwards;
+}
+
+.animate-qty-pop {
+  animation: qty-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-stamp-in {
+  animation: stamp-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.check-draw path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: draw-check 0.38s ease-out 0.1s both;
+}
+
+.animate-drawer-down {
+  animation: drawer-down 0.2s ease-out both;
+}
+
+.animate-live-dot {
+  animation: live-dot 2s ease-in-out infinite;
+}
+
 .skeleton {
   animation: pulse-warm 1.5s ease-in-out infinite;
 }
 
-@keyframes modal-settle {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Smooth accordion expand using CSS grid rows */
+.filter-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+.filter-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.filter-collapse-inner {
+  overflow: hidden;
 }
 
-.animate-modal-in {
-  animation: modal-settle 0.18s ease-out both;
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter,
+  .card-reveal,
+  .animate-backdrop-in,
+  .animate-modal-in,
+  .animate-toast-in,
+  .toast-progress-bar,
+  .animate-qty-pop,
+  .animate-stamp-in,
+  .check-draw path,
+  .animate-drawer-down,
+  .animate-live-dot,
+  .skeleton {
+    animation: none !important;
+  }
+  .filter-collapse {
+    transition: none !important;
+  }
 }

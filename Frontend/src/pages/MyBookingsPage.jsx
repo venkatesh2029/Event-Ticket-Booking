@@ -121,7 +121,7 @@ export default function MyBookingsPage() {
   }, [bookings, statusFilter]);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6">
+    <div className="page-enter mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6">
       <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-widest text-[#C8331D]">
@@ -230,7 +230,7 @@ export default function MyBookingsPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {filteredBookings.map((booking) => {
+          {filteredBookings.map((booking, idx) => {
             const meta = getCategoryMeta(booking.category);
             const dateParts = formatShortDateParts(booking.event_date);
             const eventStarted = new Date(booking.event_date).getTime() <= nowMs;
@@ -240,7 +240,8 @@ export default function MyBookingsPage() {
             return (
               <article
                 key={booking.id}
-                className={`overflow-hidden rounded-xl border border-[#E5E0D7] bg-white ${
+                style={{ animationDelay: `${Math.min(idx, 8) * 55}ms` }}
+                className={`card-reveal overflow-hidden rounded-xl border border-[#E5E0D7] bg-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C8C0B2] hover:shadow-[0_10px_24px_-12px_rgba(28,25,23,0.14)] ${
                   isConfirmed ? '' : 'opacity-75'
                 }`}
               >
@@ -357,7 +358,7 @@ export default function MyBookingsPage() {
         maxWidth="max-w-sm"
       >
         {passBooking && (
-          <div className="overflow-hidden rounded-lg border border-[#D6CFC2] bg-[#FAF8F5]">
+          <div className="animate-stamp-in overflow-hidden rounded-lg border border-[#D6CFC2] bg-[#FAF8F5]">
             <div
               className="px-5 py-4 text-[#FAF8F5]"
               style={{ backgroundColor: getCategoryMeta(passBooking.category).bg }}

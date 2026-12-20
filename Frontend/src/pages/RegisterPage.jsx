@@ -46,7 +46,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-5xl items-center px-4 py-10 sm:px-6">
+    <div className="page-enter mx-auto flex min-h-[calc(100vh-8rem)] max-w-5xl items-center px-4 py-10 sm:px-6">
       <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-2">
         <AuthShowcase />
 

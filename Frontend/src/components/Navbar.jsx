@@ -115,7 +115,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="border-t border-[#E5E0D7] bg-white px-4 py-4 md:hidden">
+        <div className="animate-drawer-down border-t border-[#E5E0D7] bg-white px-4 py-4 md:hidden">
           {user ? (
             <div className="space-y-1">
               <div className="mb-3 border-b border-[#E5E0D7] pb-3">

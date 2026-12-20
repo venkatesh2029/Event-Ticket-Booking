@@ -26,7 +26,7 @@ export default function Modal({ isOpen, onClose, title, subtitle, maxWidth = 'ma
     >
       <div
         onClick={onClose}
-        className="absolute inset-0 bg-[#1C1917]/50 transition-opacity"
+        className="animate-backdrop-in absolute inset-0 bg-[#1C1917]/50 backdrop-blur-[1px]"
       />
       <div
         className={`relative z-10 flex w-full ${maxWidth} max-h-[90vh] animate-modal-in flex-col overflow-hidden rounded-xl border border-[#E5E0D7] bg-white shadow-2xl`}
@@ -45,7 +45,7 @@ export default function Modal({ isOpen, onClose, title, subtitle, maxWidth = 'ma
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="rounded-md p-1 text-[#78716C] transition hover:bg-[#F5F2EC] hover:text-[#1C1917]"
+              className="rounded-md p-1 text-[#78716C] transition hover:bg-[#F5F2EC] hover:text-[#1C1917] active:scale-95"
             >
               <XIcon className="h-5 w-5" />
             </button>
