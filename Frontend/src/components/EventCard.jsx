@@ -1,4 +1,4 @@
-import PosterArt from './PosterArt';
+import { getEventImage } from '../utils/eventMedia';
 import {
   formatCurrency,
   formatEventTime,
@@ -7,7 +7,13 @@ import {
 } from '../utils/formatters';
 import { MapPinIcon } from './Icons';
 
-export default function EventCard({ event, nowMs, onSelectBook, index = 0 }) {
+export default function EventCard({
+  event,
+  nowMs,
+  onSelectBook,
+  onSelectDetails,
+  index = 0,
+}) {
   const meta = getCategoryMeta(event.category);
   const dateParts = formatShortDateParts(event.event_date);
 
@@ -20,46 +26,80 @@ export default function EventCard({ event, nowMs, onSelectBook, index = 0 }) {
   return (
     <article
       style={{ animationDelay: `${staggerDelay}ms` }}
-      className="card-reveal group flex flex-col overflow-hidden rounded-xl border border-[#E5E0D7] bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#C8C0B2] hover:shadow-[0_12px_28px_-12px_rgba(28,25,23,0.16)]"
+      className="card-reveal group flex flex-col overflow-hidden rounded-2xl border border-[#E7E2DA] bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#D4CCC0] hover:shadow-[0_18px_40px_-20px_rgba(28,25,23,0.22)]"
     >
-      {/* Matte letterpress poster block */}
-      <div className="relative h-36 overflow-hidden border-b border-[#E5E0D7]">
-        <PosterArt category={event.category} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]" />
+      {/* Crisp photographic cover */}
+      <button
+        type="button"
+        onClick={() => onSelectDetails?.(event)}
+        aria-label={`View details for ${event.name}`}
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-[#1C1917] text-left focus:outline-none"
+      >
+        <img
+          src={getEventImage(event)}
+          alt={event.name}
+          loading="lazy"
+          className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] ${
+            isSoldOut || isPast ? 'grayscale-[35%] brightness-90' : ''
+          }`}
+        />
 
-        <div className="absolute inset-x-4 top-3.5 flex items-center justify-between">
-          <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-[#FAF8F5]/90">
+        {/* Subtle bottom scrim solely for legibility */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15" />
+
+        {/* Clean date tile */}
+        <div className="absolute left-3.5 top-3.5 rounded-xl bg-white/95 px-2.5 py-1.5 text-center shadow-sm backdrop-blur-sm">
+          <p className="font-mono text-[9px] font-semibold leading-none tracking-wider text-[#C8331D]">
+            {dateParts.month}
+          </p>
+          <p className="mt-0.5 font-display text-lg font-semibold leading-none text-[#1C1917]">
+            {dateParts.day}
+          </p>
+        </div>
+
+        {/* Minimal status badge only when notable */}
+        <div className="absolute right-3.5 top-3.5">
+          {isPast ? (
+            <span className="rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
+              Started
+            </span>
+          ) : isSoldOut ? (
+            <span className="rounded-full bg-[#111110]/85 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
+              Sold out
+            </span>
+          ) : isLowSeats ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#F59E0B] px-2.5 py-1 text-[10px] font-bold text-[#111110] shadow-sm">
+              <span className="h-1.5 w-1.5 animate-live-dot rounded-full bg-[#111110]" />
+              {event.seats_available} left
+            </span>
+          ) : null}
+        </div>
+
+        {/* Subtle category label on bottom-left */}
+        <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-medium text-white/95">
+          <span className="rounded-full bg-black/45 px-2.5 py-0.5 text-[10px] uppercase tracking-wider backdrop-blur-sm">
             {meta.label}
           </span>
-          <span className="rounded bg-[#1C1917]/55 px-2 py-0.5 font-mono text-[10px] text-[#FAF8F5]">
-            {event.event_code}
+          <span className="font-mono text-[10px] text-white/80">
+            {dateParts.weekday} · {formatEventTime(event.event_date)}
           </span>
         </div>
-
-        <div className="absolute bottom-3.5 left-4 flex items-baseline gap-2 text-[#FAF8F5]">
-          <span className="font-display text-3xl font-semibold leading-none">
-            {dateParts.day}
-          </span>
-          <div className="leading-tight">
-            <p className="font-mono text-[10px] uppercase tracking-widest">
-              {dateParts.month} {dateParts.year}
-            </p>
-            <p className="text-[11px] text-[#FAF8F5]/80">
-              {dateParts.weekday}, {formatEventTime(event.event_date)}
-            </p>
-          </div>
-        </div>
-      </div>
+      </button>
 
       {/* Card body */}
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-[#1C1917]">
+        <button
+          type="button"
+          onClick={() => onSelectDetails?.(event)}
+          className="text-left focus:outline-none"
+        >
+          <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-[#1C1917] transition group-hover:text-[#C8331D]">
             {event.name}
           </h3>
-        </div>
+        </button>
 
-        <p className="mt-2 flex items-center gap-1.5 text-xs text-[#57534E]">
-          <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#78716C]" />
+        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#57534E]">
+          <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#A8A29E]" />
           <span className="truncate">{event.venue}</span>
         </p>
 
@@ -69,63 +109,44 @@ export default function EventCard({ event, nowMs, onSelectBook, index = 0 }) {
           </p>
         )}
 
-        {/* Printed stub dashed footer */}
+        {/* Footer price + booking button */}
         <div className="mt-auto pt-4">
-          <div className="border-t border-dashed border-[#D6CFC2] pt-3.5">
-            <div className="mb-3 flex items-center justify-between text-xs">
-              <span
-                className={`inline-flex items-center gap-1.5 font-medium ${
+          <div className="flex items-center justify-between gap-3 border-t border-[#EFEAE2] pt-3.5">
+            <div>
+              <p className="font-display text-xl font-semibold leading-none text-[#1C1917]">
+                {formatCurrency(event.ticket_price)}
+              </p>
+              <p
+                className={`mt-1 text-[11px] font-medium ${
                   isPast
                     ? 'text-[#78716C]'
                     : isSoldOut
                       ? 'text-[#C8331D]'
                       : isLowSeats
-                        ? 'text-[#92400E]'
-                        : 'text-[#166534]'
+                        ? 'text-[#B45309]'
+                        : 'text-[#78716C]'
                 }`}
               >
-                {!isPast && !isSoldOut && (
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      isLowSeats
-                        ? 'animate-live-dot bg-[#D97706]'
-                        : 'bg-[#166534]'
-                    }`}
-                  />
-                )}
                 {isPast
-                  ? 'Event has started'
+                  ? 'Event closed'
                   : isSoldOut
-                    ? 'Sold out'
-                    : isLowSeats
-                      ? `Only ${event.seats_available} seats left`
-                      : `${event.seats_available} seats available`}
-              </span>
+                    ? 'No seats left'
+                    : `${event.seats_available} seats open`}
+              </p>
             </div>
 
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                  Ticket
-                </p>
-                <p className="text-lg font-bold tracking-tight text-[#1C1917]">
-                  {formatCurrency(event.ticket_price)}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                disabled={isDisabled}
-                onClick={() => onSelectBook(event)}
-                className={`rounded-md px-5 py-2 text-xs font-semibold tracking-wide transition-all duration-200 ${
-                  isDisabled
-                    ? 'cursor-not-allowed border border-[#E5E0D7] bg-[#F5F2EC] text-[#A8A29E]'
-                    : 'bg-[#1C1917] text-white hover:bg-[#C8331D] active:scale-95'
-                }`}
-              >
-                {isPast ? 'Closed' : isSoldOut ? 'Sold out' : 'Book tickets'}
-              </button>
-            </div>
+            <button
+              type="button"
+              disabled={isDisabled}
+              onClick={() => onSelectBook(event)}
+              className={`rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-200 ${
+                isDisabled
+                  ? 'cursor-not-allowed bg-[#F3EFE8] text-[#A8A29E]'
+                  : 'bg-[#1C1917] text-white hover:bg-[#D92D20] active:scale-95'
+              }`}
+            >
+              {isPast ? 'Closed' : isSoldOut ? 'Sold out' : 'Book now'}
+            </button>
           </div>
         </div>
       </div>

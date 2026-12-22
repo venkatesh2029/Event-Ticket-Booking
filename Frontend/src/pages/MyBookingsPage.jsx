@@ -4,6 +4,7 @@ import api from '../services/api';
 import { useAuth } from '../context/useAuth';
 import { useToast } from '../context/useToast';
 import Modal from '../components/Modal';
+import { getEventImage } from '../utils/eventMedia';
 import {
   formatCurrency,
   formatDateTimeFull,
@@ -246,24 +247,28 @@ export default function MyBookingsPage() {
                 }`}
               >
                 <div className="flex flex-col md:flex-row">
-                  {/* Left matte color stub */}
-                  <div
-                    className="flex items-center justify-between gap-4 px-5 py-4 text-[#FAF8F5] md:w-36 md:flex-col md:justify-center md:text-center"
-                    style={{ backgroundColor: isConfirmed ? meta.bg : '#57534E' }}
-                  >
-                    <span className="font-mono text-[10px] uppercase tracking-widest opacity-80">
-                      {meta.label}
-                    </span>
-                    <div className="text-right md:text-center">
-                      <p className="font-mono text-[10px] tracking-widest opacity-85">
-                        {dateParts.month}
-                      </p>
-                      <p className="font-display text-3xl font-semibold leading-none">
-                        {dateParts.day}
-                      </p>
-                      <p className="mt-0.5 text-[11px] opacity-80">
-                        {dateParts.year}
-                      </p>
+                  {/* Left photographic stub */}
+                  <div className="relative h-40 overflow-hidden bg-[#1C1917] md:h-auto md:w-44">
+                    <img
+                      src={getEventImage(booking)}
+                      alt={booking.event_name}
+                      className={`h-full w-full object-cover ${
+                        isConfirmed ? '' : 'grayscale brightness-75'
+                      }`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/15" />
+                    <div className="absolute inset-x-4 bottom-3.5 flex items-end justify-between text-white md:flex-col md:items-start md:gap-1">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-white/80">
+                        {meta.label}
+                      </span>
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="font-display text-3xl font-semibold leading-none">
+                          {dateParts.day}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-white/85">
+                          {dateParts.month} {dateParts.year}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
@@ -358,62 +363,77 @@ export default function MyBookingsPage() {
         maxWidth="max-w-sm"
       >
         {passBooking && (
-          <div className="animate-stamp-in overflow-hidden rounded-lg border border-[#D6CFC2] bg-[#FAF8F5]">
-            <div
-              className="px-5 py-4 text-[#FAF8F5]"
-              style={{ backgroundColor: getCategoryMeta(passBooking.category).bg }}
+          <div className="animate-stamp-in space-y-3">
+            <div className="overflow-hidden rounded-xl border border-[#D6CFC2] bg-[#FAF8F5]">
+              <div className="relative h-36 overflow-hidden bg-[#111110]">
+                <img
+                  src={getEventImage(passBooking)}
+                  alt={passBooking.event_name}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" />
+                <div className="absolute inset-x-5 bottom-4 text-white">
+                  <div className="flex justify-between font-mono text-[10px] uppercase tracking-widest text-white/80">
+                    <span>{getCategoryMeta(passBooking.category).label}</span>
+                    <span>{passBooking.event_code}</span>
+                  </div>
+                  <h3 className="mt-1 font-display text-xl font-semibold leading-snug">
+                    {passBooking.event_name}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-white/80">{passBooking.venue}</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 p-5 text-xs">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
+                    Holder
+                  </p>
+                  <p className="mt-0.5 font-semibold text-[#1C1917]">{user?.name}</p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
+                    Reference
+                  </p>
+                  <p className="mt-0.5 font-mono font-semibold text-[#1C1917]">
+                    EP-{String(passBooking.id).padStart(4, '0')}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
+                    When
+                  </p>
+                  <p className="mt-0.5 font-semibold text-[#1C1917]">
+                    {formatEventDate(passBooking.event_date)}
+                  </p>
+                  <p className="text-[#57534E]">{formatEventTime(passBooking.event_date)}</p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
+                    Admits
+                  </p>
+                  <p className="mt-0.5 font-semibold text-[#1C1917]">
+                    {passBooking.tickets} {passBooking.tickets === 1 ? 'person' : 'people'}
+                  </p>
+                  <p className="text-[#57534E]">{formatCurrency(passBooking.total_price)}</p>
+                </div>
+              </div>
+
+              <div className="border-t border-dashed border-[#D6CFC2] bg-white px-5 py-4 text-center">
+                <TicketBarcode seed={`${passBooking.id}-${passBooking.event_code}`} />
+                <p className="mt-2 font-mono text-[10px] tracking-[0.22em] text-[#78716C]">
+                  {passBooking.event_code}-{String(passBooking.id).padStart(4, '0')}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="w-full rounded-full border border-[#D6CFC2] bg-white py-2.5 text-xs font-semibold text-[#1C1917] transition hover:border-[#1C1917] active:scale-95"
             >
-              <div className="flex justify-between font-mono text-[10px] uppercase tracking-widest opacity-85">
-                <span>{getCategoryMeta(passBooking.category).label}</span>
-                <span>{passBooking.event_code}</span>
-              </div>
-              <h3 className="mt-1.5 font-display text-xl font-semibold leading-snug">
-                {passBooking.event_name}
-              </h3>
-              <p className="mt-1 text-xs opacity-85">{passBooking.venue}</p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 p-5 text-xs">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                  Holder
-                </p>
-                <p className="mt-0.5 font-semibold text-[#1C1917]">{user?.name}</p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                  Reference
-                </p>
-                <p className="mt-0.5 font-mono font-semibold text-[#1C1917]">
-                  EP-{String(passBooking.id).padStart(4, '0')}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                  When
-                </p>
-                <p className="mt-0.5 font-semibold text-[#1C1917]">
-                  {formatEventDate(passBooking.event_date)}
-                </p>
-                <p className="text-[#57534E]">{formatEventTime(passBooking.event_date)}</p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-                  Admits
-                </p>
-                <p className="mt-0.5 font-semibold text-[#1C1917]">
-                  {passBooking.tickets} {passBooking.tickets === 1 ? 'person' : 'people'}
-                </p>
-                <p className="text-[#57534E]">{formatCurrency(passBooking.total_price)}</p>
-              </div>
-            </div>
-
-            <div className="border-t border-dashed border-[#D6CFC2] bg-white px-5 py-4 text-center">
-              <TicketBarcode seed={`${passBooking.id}-${passBooking.event_code}`} />
-              <p className="mt-2 font-mono text-[10px] tracking-[0.22em] text-[#78716C]">
-                {passBooking.event_code}-{String(passBooking.id).padStart(4, '0')}
-              </p>
-            </div>
+              Print / Save pass
+            </button>
           </div>
         )}
       </Modal>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import api from '../services/api';
 import { useToast } from '../context/useToast';
 import Modal from '../components/Modal';
+import { getEventImage } from '../utils/eventMedia';
 import {
   CATEGORIES,
   CATEGORY_META,
@@ -342,8 +343,17 @@ export default function AdminDashboard() {
                         {ev.event_code}
                       </td>
                       <td className="px-4 py-3.5">
-                        <p className="font-semibold text-[#1C1917]">{ev.name}</p>
-                        <p className="text-xs text-[#78716C]">{ev.venue}</p>
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={getEventImage(ev)}
+                            alt={ev.name}
+                            className="h-11 w-16 shrink-0 rounded-lg object-cover ring-1 ring-[#E5E0D7]"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate font-semibold text-[#1C1917]">{ev.name}</p>
+                            <p className="truncate text-xs text-[#78716C]">{ev.venue}</p>
+                          </div>
+                        </div>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5">
                         <span
